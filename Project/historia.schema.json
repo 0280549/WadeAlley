@@ -1,0 +1,118 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://proyecto-videojuego-storytelling/historia.schema.json",
+  "title": "Historia",
+  "description": "Objeto de historia de la visual novel. Este es el objeto que se comprime y viaja dentro del enlace compartido.",
+  "type": "object",
+  "required": ["v", "title", "lang", "start", "scenes"],
+  "additionalProperties": false,
+  "properties": {
+    "v": {
+      "type": "integer",
+      "description": "Versión del esquema.",
+      "const": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "lang": {
+      "type": "string",
+      "description": "Idioma del contenido de la historia.",
+      "enum": ["en"]
+    },
+    "start": {
+      "type": "string",
+      "description": "Id de la escena inicial. Debe existir como clave en 'scenes'."
+    },
+    "scenes": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/definitions/scene" }
+    }
+  },
+  "definitions": {
+    "scene": {
+      "type": "object",
+      "required": ["bg", "ch", "ex", "tx"],
+      "oneOf": [
+        { "required": ["choices"], "not": { "required": ["ending"] } },
+        { "required": ["ending"], "not": { "required": ["choices"] } }
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "bg": {
+          "type": "string",
+          "description": "Id del escenario; debe existir en el catálogo de assets (backgrounds)."
+        },
+        "ch": {
+          "type": "string",
+          "description": "Id del personaje; debe existir en el catálogo de assets (characters)."
+        },
+        "ex": {
+          "type": "string",
+          "description": "Id de la expresión; debe estar en 'expressions' de ese personaje."
+        },
+        "tx": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "description": "Texto / diálogo de la escena, en inglés."
+        },
+        "props": {
+          "type": "array",
+          "description": "Ids de props visibles en la escena; deben existir en el catálogo de assets (props).",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "choices": {
+          "type": "array",
+          "description": "Exactamente dos decisiones. No coexiste con 'ending'.",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "$ref": "#/definitions/choice" }
+        },
+        "ending": {
+          "$ref": "#/definitions/ending"
+        }
+      }
+    },
+    "choice": {
+      "type": "object",
+      "required": ["tx", "to"],
+      "additionalProperties": false,
+      "properties": {
+        "tx": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Texto de la opción que ve el Jugador."
+        },
+        "to": {
+          "type": "string",
+          "description": "Id de la escena destino; debe existir como clave en 'scenes'."
+        }
+      }
+    },
+    "ending": {
+      "type": "object",
+      "required": ["id", "label"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Identificador corto del final."
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Título corto del final, se puede mostrar en el GIF final."
+        }
+      }
+    }
+  }
+}

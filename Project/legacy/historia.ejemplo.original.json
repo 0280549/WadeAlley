@@ -1,0 +1,53 @@
+{
+  "v": 1,
+  "title": "The New Kid",
+  "lang": "en",
+  "start": "s1",
+  "scenes": {
+    "s1": {
+      "bg": "bg_classroom",
+      "ch": "mia",
+      "ex": "neutral",
+      "tx": "It's your first day at a new school. You walk into the classroom and everyone turns to look at you.",
+      "choices": [
+        { "tx": "Smile and wave.", "to": "s2" },
+        { "tx": "Look down and find a seat quickly.", "to": "s3" }
+      ]
+    },
+    "s2": {
+      "bg": "bg_classroom",
+      "ch": "leo",
+      "ex": "happy",
+      "tx": "A boy waves back. \"Hi! I'm Leo. Want to sit with us?\"",
+      "choices": [
+        { "tx": "Yes, sit with Leo.", "to": "end_good" },
+        { "tx": "Say thanks, but sit alone today.", "to": "end_lonely" }
+      ]
+    },
+    "s3": {
+      "bg": "bg_classroom",
+      "ch": "mia",
+      "ex": "sad",
+      "tx": "You slide into an empty seat at the back, keeping your eyes on your desk.",
+      "props": ["prop_backpack"],
+      "choices": [
+        { "tx": "Ask the girl next to you her name.", "to": "end_good" },
+        { "tx": "Stay quiet for the rest of class.", "to": "end_lonely" }
+      ]
+    },
+    "end_good": {
+      "bg": "bg_playground",
+      "ch": "mia",
+      "ex": "happy",
+      "tx": "By lunchtime, you've already made a new friend.",
+      "ending": { "id": "good", "label": "New Friends" }
+    },
+    "end_lonely": {
+      "bg": "bg_hallway",
+      "ch": "mia",
+      "ex": "sad",
+      "tx": "You spend lunch alone, wishing you had said hello.",
+      "ending": { "id": "lonely", "label": "Missed Chance" }
+    }
+  }
+}
